@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ClientFlow AI | Digital Services</title>
+<style>
+:root{--ink:#101827;--muted:#64748b;--line:#e5eaf1;--green:#16a34a;--bg:#f5f7fb}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:#101827;color:white;padding:28px max(20px,calc((100% - 1080px)/2));}
+nav{display:flex;justify-content:space-between;align-items:center;gap:16px}.brand{font-weight:800;font-size:20px}.tag{font-size:12px;color:#bbf7d0;border:1px solid #276749;border-radius:99px;padding:6px 10px}
+.hero{max-width:1080px;margin:32px auto 0;padding:0 20px 34px}.hero h1{font-size:clamp(30px,5vw,48px);line-height:1.08;margin:0 0 12px}.hero p{color:#cbd5e1;max-width:620px;margin:0}
+main{max-width:1080px;margin:28px auto;padding:0 20px 60px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:28px}.stat,.panel,.service{background:white;border:1px solid var(--line);border-radius:16px;padding:18px}.stat small,.muted{color:var(--muted)}.stat strong{display:block;font-size:24px;margin-top:6px}
+h2{font-size:22px;margin:0 0 14px}.services{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}.service{cursor:pointer;transition:.15s}.service:hover,.service.selected{border-color:var(--green);box-shadow:0 0 0 2px #dcfce7}.service h3{margin:0 0 6px;font-size:17px}.price{font-weight:800;color:var(--green);font-size:20px;margin-top:14px}
+.layout{display:grid;grid-template-columns:1.2fr .8fr;gap:18px;margin-top:28px}.panel{padding:22px}label{display:block;font-size:13px;font-weight:700;margin:14px 0 6px}input,textarea{width:100%;border:1px solid #cbd5e1;border-radius:10px;padding:12px;font:inherit;background:white}textarea{min-height:105px;resize:vertical}button{border:0;border-radius:10px;padding:12px 16px;background:var(--green);color:white;font-weight:750;font:inherit;cursor:pointer}button.secondary{background:#eef2f7;color:#1e293b}button:disabled{opacity:.45;cursor:not-allowed}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}.order{border-top:1px solid var(--line);padding:14px 0}.order strong{display:block}.notice{background:#f0fdf4;border:1px solid #bbf7d0;padding:12px;border-radius:10px;color:#166534;font-size:13px;margin-top:14px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:25px}
+@media(max-width:760px){.layout{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.stats .stat:last-child{grid-column:1/-1}}
+</style></head>
+<body>
+<header><nav><div class="brand">⚡ ClientFlow AI</div><span class="tag">ZERO-COST STARTER MVP</span></nav>
+<div class="hero"><h1>Your digital agency.<br>One simple storefront.</h1><p>Choose a service, collect a customer brief and manage enquiries. Start lean, deliver quality work, and grow from real customers.</p></div></header>
+<main>
+<div class="stats"><div class="stat"><small>Startup software cost</small><strong>GH₵0*</strong></div><div class="stat"><small>Services available</small><strong>6</strong></div><div class="stat"><small>Orders saved on this device</small><strong id="orderCount">0</strong></div></div>
+<section><h2>Choose a service</h2><div class="services" id="services"></div></section>
+<div class="layout"><section class="panel"><h2>Request a service</h2><p class="muted" id="selectedText">Selected: Business flyer · GH₵150</p>
+<form id="orderForm"><label for="name">Your name</label><input id="name" required placeholder="Full name">
+<label for="business">Business name</label><input id="business" placeholder="Business or brand">
+<label for="contact">WhatsApp number or email</label><input id="contact" required placeholder="+233... or email">
+<label for="brief">What do you need?</label><textarea id="brief" required placeholder="Describe your idea, preferred colours, audience, wording, deadline and any other details."></textarea>
+<div class="actions"><button type="submit">Save order enquiry</button><button type="button" class="secondary" id="whatsapp">Send via WhatsApp</button></div>
+<div class="notice">This MVP saves enquiries only in this browser. It does not collect payments or send orders to you automatically.</div></form></section>
+<aside class="panel"><h2>Order inbox</h2><p class="muted">Enquiries saved on this device appear here.</p><div id="orders"><p class="muted">No enquiries yet.</p></div><div class="actions"><button class="secondary" id="export">Export orders (CSV)</button></div></aside></div>
+</main><footer>*Assumes you use free hosting and existing free tools. Domain, payment processing, AI usage and some integrations may have costs. Income is not guaranteed.</footer>
+<script>
+const items=[["Business flyer","Promotional flyer design",150],["Business website","A simple website for your business",800],["Branding package","Logo direction and brand materials",350],["Business card","Professional business card design",100],["Social media content pack","Posts and captions for your channels",200],["Advertisement copy","Sales-focused advertising text",100]];
+let selected=items[0];let orders=JSON.parse(localStorage.getItem("clientflow_orders")||"[]");
+const services=document.getElementById("services");
+function renderServices(){services.innerHTML="";items.forEach(item=>{let el=document.createElement("div");el.className="service"+(selected===item?" selected":"");el.innerHTML=`<h3>${item[0]}</h3><div class="muted">${item[1]}</div><div class="price">GH₵${item[2]}</div>`;el.onclick=()=>{selected=item;document.getElementById("selectedText").textContent=`Selected: ${item[0]} · GH₵${item[2]}`;renderServices()};services.appendChild(el)})}
+function renderOrders(){document.getElementById("orderCount").textContent=orders.length;let box=document.getElementById("orders");if(!orders.length){box.innerHTML='<p class="muted">No enquiries yet.</p>';return}box.innerHTML="";orders.slice().reverse().forEach(o=>{let d=document.createElement("div");d.className="order";let s=document.createElement("strong");s.textContent=o.service+" · GH₵"+o.price;let p=document.createElement("p");p.className="muted";p.textContent=o.name+" · "+o.contact+" · "+o.date;let b=document.createElement("p");b.textContent=o.brief;d.append(s,p,b);box.appendChild(d)})}
+function formData(){return {service:selected[0],price:selected[2],name:document.getElementById("name").value.trim(),business:document.getElementById("business").value.trim(),contact:document.getElementById("contact").value.trim(),brief:document.getElementById("brief").value.trim(),date:new Date().toLocaleString()}}
+document.getElementById("orderForm").onsubmit=e=>{e.preventDefault();let o=formData();orders.push(o);localStorage.setItem("clientflow_orders",JSON.stringify(orders));renderOrders();e.target.reset();alert("Enquiry saved on this device.")};
+document.getElementById("whatsapp").onclick=()=>{let o=formData();if(!o.name||!o.contact||!o.brief){alert("Please complete your name, contact and project details first.");return}let msg=`Hello, I would like to enquire about ${o.service} (GH₵${o.price}). Name: ${o.name}. Business: ${o.business}. Contact: ${o.contact}. Brief: ${o.brief}`;window.open("https://wa.me/?text="+encodeURIComponent(msg),"_blank")};
+document.getElementById("export").onclick=()=>{if(!orders.length){alert("No orders to export yet.");return}let keys=["service","price","name","business","contact","brief","date"];let csv=[keys.join(","),...orders.map(o=>keys.map(k=>'"'+String(o[k]??"").replaceAll('"','""')+'"').join(","))].join("\n");let a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));a.download="clientflow-orders.csv";a.click();URL.revokeObjectURL(a.href)};
+renderServices();renderOrders();
+</script></body></html>
