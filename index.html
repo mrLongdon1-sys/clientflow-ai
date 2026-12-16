@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="ClientFlow AI helps growing businesses with flyers, branding, websites and social media content.">
+<title>ClientFlow AI | Digital Services</title>
+<style>
+:root{--ink:#111827;--muted:#64748b;--line:#e2e8f0;--green:#16a34a;--green2:#15803d;--bg:#f8fafc;--card:#fff;--navy:#101827}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+header{background:var(--navy);color:#fff;padding:22px max(20px,calc((100% - 1120px)/2)) 0}
+nav{max-width:1120px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.brand{font-size:21px;font-weight:850;letter-spacing:-.5px}.tag{font-size:11px;color:#bbf7d0;border:1px solid #276749;border-radius:99px;padding:5px 9px}
+.hero{max-width:1120px;margin:42px auto 0;padding:0 10px 48px}.eyebrow{color:#86efac;font-size:12px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase}.hero h1{font-size:clamp(34px,6vw,58px);line-height:1.04;letter-spacing:-1.8px;margin:10px 0 14px;max-width:760px}.hero p{color:#cbd5e1;max-width:650px;margin:0;font-size:17px}.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+main{max-width:1120px;margin:30px auto;padding:0 20px 64px}.section{margin:30px 0}.section-head{display:flex;justify-content:space-between;align-items:end;gap:14px;flex-wrap:wrap;margin-bottom:14px}h2{font-size:23px;line-height:1.2;margin:0 0 8px;letter-spacing:-.4px}.muted{color:var(--muted)}.small{font-size:13px}
+.btn{display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:11px;padding:11px 16px;background:var(--green);color:white;font:inherit;font-weight:750;text-decoration:none;cursor:pointer}.btn:hover{background:var(--green2)}.btn.secondary{background:#e2e8f0;color:#172033}.btn.dark{background:#fff;color:#111827}.btn:disabled{opacity:.5;cursor:not-allowed}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:30px}.stat,.panel,.service,.step{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}.stat small{color:var(--muted)}.stat strong{display:block;font-size:24px;margin-top:5px}
+.services{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}.service{cursor:pointer;text-align:left;color:inherit;font:inherit;transition:.15s}.service:hover,.service.selected{border-color:var(--green);box-shadow:0 0 0 2px #dcfce7}.service h3{margin:0 0 5px;font-size:17px}.price{font-weight:850;color:var(--green);font-size:20px;margin-top:12px}
+.grid2{display:grid;grid-template-columns:1.05fr .95fr;gap:16px}.panel h2{margin-bottom:7px}.panel{padding:22px}label{display:block;font-size:13px;font-weight:750;margin:13px 0 6px}input,textarea,select{width:100%;border:1px solid #cbd5e1;border-radius:10px;padding:12px;font:inherit;background:#fff;color:var(--ink)}textarea{min-height:105px;resize:vertical}input:focus,textarea:focus,select:focus{outline:2px solid #bbf7d0;border-color:var(--green)}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}.notice{background:#f0fdf4;border:1px solid #bbf7d0;padding:12px;border-radius:11px;color:#166534;font-size:13px;margin-top:13px}.warning{background:#fff7ed;border:1px solid #fed7aa;padding:12px;border-radius:11px;color:#9a3412;font-size:13px;margin-top:13px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.step strong{display:block;margin-bottom:5px}.pill{display:inline-block;border-radius:99px;background:#f1f5f9;padding:4px 9px;font-size:11px;font-weight:750;color:#334155}
+.order{border-top:1px solid var(--line);padding:13px 0}.order:first-child{border-top:0}.order strong{display:block}.order p{margin:5px 0}.hidden{display:none!important}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:24px 20px;border-top:1px solid var(--line)}
+@media(max-width:760px){.grid2{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.stats .stat:last-child{grid-column:1/-1}.steps{grid-template-columns:1fr}.hero{margin-top:30px}.panel{padding:18px}}
+</style>
+</head>
+<body>
+<header>
+  <nav><div class="brand">⚡ ClientFlow AI</div><span class="tag">DIGITAL SERVICES • WORLDWIDE</span></nav>
+  <div class="hero">
+    <div class="eyebrow">Creative support for growing businesses</div>
+    <h1>Make your business look ready for its next customer.</h1>
+    <p>Professional promotional designs, branding, websites and social media content for small businesses. Clear packages, friendly service and direct communication.</p>
+    <div class="hero-actions"><a class="btn" href="#services">Explore services</a><a class="btn dark" href="#order">Request a quote</a></div>
+  </div>
+</header>
+<main>
+  <div class="stats">
+    <div class="stat"><small>Service categories</small><strong>6</strong></div>
+    <div class="stat"><small>Service area</small><strong>Worldwide</strong></div>
+    <div class="stat"><small>How you pay</small><strong>Manual confirmation</strong></div>
+  </div>
+
+  <section class="section" id="services">
+    <div class="section-head"><div><h2>Choose a service</h2><div class="muted small">Select a package to start your enquiry. Final scope is confirmed before payment.</div></div>
+      <select id="currency" aria-label="Choose price currency" style="max-width:150px"><option value="USD">Prices in USD</option><option value="GHS">Prices in GHS</option></select>
+    </div>
+    <div class="services" id="serviceList"></div>
+  </section>
+
+  <section class="section grid2" id="order">
+    <div class="panel">
+      <h2>Tell us about your project</h2>
+      <p class="muted small" id="selectedText">Selected: Promotional flyer</p>
+      <form id="orderForm">
+        <label for="customerName">Your name</label><input id="customerName" required autocomplete="name" placeholder="Your full name">
+        <label for="businessName">Business or brand name</label><input id="businessName" placeholder="Your business name">
+        <label for="email">Email address</label><input id="email" type="email" required autocomplete="email" placeholder="you@example.com">
+        <label for="country">Country</label><input id="country" placeholder="e.g. United Kingdom">
+        <label for="brief">Project details</label><textarea id="brief" required placeholder="Tell us what you need, your preferred style, wording, audience and deadline."></textarea>
+        <label for="paymentMethod">Preferred payment method</label>
+        <select id="paymentMethod"><option value="Binance Pay — scan QR code">Binance Pay — scan QR code</option><option value="MTN Mobile Money">MTN Mobile Money (Ghana)</option><option value="Telecel Cash">Telecel Cash (Ghana)</option></select>
+        <label for="txRef">Payment transaction reference (if already paid)</label><input id="txRef" placeholder="Leave blank if you have not paid yet">
+        <div class="actions"><button class="btn" type="submit">Submit project enquiry</button><button class="btn secondary" type="button" id="shareWhatsApp">Prepare WhatsApp message</button></div>
+        <div class="notice">Submitting this form saves the enquiry in this browser only. It does not send it to ClientFlow AI automatically. Use the WhatsApp option to send the details to us.</div>
+      </form>
+    </div>
+
+    <aside class="panel">
+      <h2>Payment options</h2>
+      <p class="muted small">Please wait for a confirmed quote and payment instructions before sending money.</p>
+      <div class="order"><strong>MTN Mobile Money</strong><p>Ghana receiving number: <b>+233 599 972 467</b></p></div>
+      <div class="order"><strong>Telecel Cash</strong><p>Ghana receiving number: <b>+233 509 182 061</b></p></div>
+      <div class="order binance-payment">
+        <strong>Binance Pay</strong>
+        <p>Scan this QR code with the Binance app to pay ClientFlow AI.</p>
+        <img src="binance-pay-qr.png" alt="ClientFlow AI Binance Pay QR code for User-97d50" loading="lazy" style="display:block;width:min(100%,340px);height:auto;margin:14px auto;border:10px solid #fff;border-radius:8px;background:#fff">
+        <p style="text-align:center"><b>Binance Pay ID: User-97d50</b></p>
+        <p class="muted small">Confirm the recipient shown in your Binance app before approving any transfer. Do not send funds until your quote is confirmed.</p>
+      </div>
+      <div class="warning"><b>Payment safety:</b> Never send your PIN, password, OTP, recovery phrase or private key. A submitted transaction reference is not proof of payment. Orders are approved only after the payment is independently verified.</div>
+    </aside>
+  </section>
+
+  <section class="section">
+    <h2>How it works</h2>
+    <div class="steps">
+      <div class="step"><span class="pill">01</span><strong>Send your brief</strong><div class="muted small">Tell us what you need and your deadline.</div></div>
+      <div class="step"><span class="pill">02</span><strong>Confirm scope and payment</strong><div class="muted small">We confirm the deliverables, price and payment instructions.</div></div>
+      <div class="step"><span class="pill">03</span><strong>Receive your work</strong><div class="muted small">We begin after payment verification and agree on delivery.</div></div>
+    </div>
+  </section>
+
+  <section class="section panel" id="studio">
+    <h2>Content Starter Studio</h2>
+    <p class="muted small">Create a first-draft caption or promotional text from a simple template. This is a local template helper, not a live AI service.</p>
+    <label for="studioType">What are you promoting?</label><select id="studioType"><option>New product launch</option><option>Special offer</option><option>Business introduction</option><option>Event announcement</option></select>
+    <label for="studioBusiness">Business name</label><input id="studioBusiness" placeholder="Your business name">
+    <label for="studioProduct">Product, service or offer</label><input id="studioProduct" placeholder="e.g. handmade bags, hair styling">
+    <label for="studioAudience">Target audience</label><input id="studioAudience" placeholder="e.g. busy professionals">
+    <div class="actions"><button class="btn" type="button" id="generateCopy">Create draft</button><button class="btn secondary" type="button" id="copyDraft">Copy draft</button></div>
+    <label for="draft">Your draft</label><textarea id="draft" placeholder="Your draft will appear here. Edit it before publishing." rows="5"></textarea>
+  </section>
+
+  <section class="section panel">
+    <div class="section-head"><div><h2>Local order notebook</h2><p class="muted small">Enquiries saved on this device only. This is not a secure, shared admin dashboard.</p></div><button class="btn secondary" type="button" id="toggleOrders">Show saved enquiries</button></div>
+    <div id="orderArea" class="hidden"><div id="orders"><p class="muted small">No enquiries saved on this device yet.</p></div><div class="actions"><button class="btn secondary" type="button" id="exportOrders">Export CSV</button><button class="btn secondary" type="button" id="clearOrders">Clear local enquiries</button></div></div>
+  </section>
+</main>
+<footer>ClientFlow AI • Digital services for growing businesses. Prices are indicative starting prices; confirm scope and final quote before payment. No earnings or delivery outcome is guaranteed.</footer>
+<script>
+const services = [
+ {name:"Promotional flyer",desc:"A polished promotional graphic for a product, service or event.",usd:15,ghs:150},
+ {name:"Business website",desc:"A simple starter website for your business.",usd:100,ghs:800},
+ {name:"Branding starter package",desc:"A coordinated visual direction and basic brand materials.",usd:40,ghs:350},
+ {name:"Business card design",desc:"A clean, professional business card layout.",usd:10,ghs:100},
+ {name:"Social media content pack",desc:"A starter set of social posts and captions.",usd:25,ghs:200},
+ {name:"Advertisement copy",desc:"Promotional wording for a campaign or product.",usd:10,ghs:100}
+];
+let selected=0, currency="USD";
+const $=id=>document.getElementById(id);
+function money(s){return currency==="USD"?"$"+s.usd:"GH₵"+s.ghs}
+function renderServices(){
+ const root=$("serviceList");root.innerHTML="";
+ services.forEach((s,i)=>{const b=document.createElement("button");b.type="button";b.className="service"+(i===selected?" selected":"");b.innerHTML=`<h3>${s.name}</h3><div class="muted small">${s.desc}</div><div class="price">${money(s)}</div>`;b.addEventListener("click",()=>{selected=i;renderServices()});root.appendChild(b)});
+ $("selectedText").textContent="Selected: "+services[selected].name+" · "+money(services[selected]);
+}
+$("currency").addEventListener("change",e=>{currency=e.target.value;renderServices()});
+function getFormData(){return {service:services[selected].name,price:money(services[selected]),currency,name:$("customerName").value.trim(),business:$("businessName").value.trim(),email:$("email").value.trim(),country:$("country").value.trim(),brief:$("brief").value.trim(),payment:$("paymentMethod").value,transactionReference:$("txRef").value.trim(),date:new Date().toISOString(),status:"Awaiting review"}}
+function loadOrders(){try{return JSON.parse(localStorage.getItem("clientflow_v2_orders")||"[]")}catch(e){return []}}
+function saveOrders(a){localStorage.setItem("clientflow_v2_orders",JSON.stringify(a))}
+function renderOrders(){
+ const arr=loadOrders(),box=$("orders");$("orderCount")?.replaceChildren();
+ if(!arr.length){box.innerHTML='<p class="muted small">No enquiries saved on this device yet.</p>';return}
+ box.innerHTML="";
+ arr.slice().reverse().forEach(o=>{const d=document.createElement("div");d.className="order";const strong=document.createElement("strong");strong.textContent=o.service+" · "+o.price+" · "+o.status;const p=document.createElement("p");p.className="muted small";p.textContent=[o.name,o.business,o.email,o.country,o.date].filter(Boolean).join(" · ");const brief=document.createElement("p");brief.textContent=o.brief;const pay=document.createElement("p");pay.className="muted small";pay.textContent="Payment: "+o.payment+(o.transactionReference?" · Reference: "+o.transactionReference:"");d.append(strong,p,brief,pay);box.appendChild(d)})
+}
+$("orderForm").addEventListener("submit",e=>{e.preventDefault();const o=getFormData();const arr=loadOrders();arr.push(o);saveOrders(arr);renderOrders();alert("Enquiry saved in this browser. Please use “Prepare WhatsApp message” to send it to ClientFlow AI.");e.target.reset()});
+$("shareWhatsApp").addEventListener("click",()=>{const o=getFormData();if(!o.name||!o.email||!o.brief){alert("Please enter your name, email and project details first.");return}const msg=`Hello ClientFlow AI, I would like to enquire about: ${o.service} (${o.price}). Name: ${o.name}. Business: ${o.business}. Email: ${o.email}. Country: ${o.country}. Project details: ${o.brief}. Preferred payment: ${o.payment}. Transaction reference (if paid): ${o.transactionReference||"Not paid yet"}.`;window.open("https://wa.me/?text="+encodeURIComponent(msg),"_blank","noopener")});
+$("toggleOrders").addEventListener("click",()=>{$("orderArea").classList.toggle("hidden");$("toggleOrders").textContent=$("orderArea").classList.contains("hidden")?"Show saved enquiries":"Hide saved enquiries";renderOrders()});
+$("exportOrders").addEventListener("click",()=>{const arr=loadOrders();if(!arr.length){alert("No enquiries to export.");return}const keys=["service","price","currency","name","business","email","country","brief","payment","transactionReference","date","status"];const csv=[keys.join(","),...arr.map(o=>keys.map(k=>'"'+String(o[k]??"").replaceAll('"','""')+'"').join(","))].join("\r\n");const a=document.createElement("a");const url=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));a.href=url;a.download="clientflow-ai-enquiries.csv";a.click();URL.revokeObjectURL(url)});
+$("clearOrders").addEventListener("click",()=>{if(confirm("Delete enquiries saved in this browser? This cannot be undone.")){localStorage.removeItem("clientflow_v2_orders");renderOrders()}});
+$("generateCopy").addEventListener("click",()=>{const business=$("studioBusiness").value.trim()||"Our business",product=$("studioProduct").value.trim()||"our latest offer",audience=$("studioAudience").value.trim()||"you",type=$("studioType").value;let opening=type==="Special offer"?"A little something special for you!":type==="Business introduction"?"Meet "+business+".":type==="Event announcement"?"Save the date!": "Something exciting is here!";$("draft").value=`${opening}\n\n${business} is bringing ${product} to ${audience}. Get in touch to learn more and find out how we can help.\n\nMessage us today for details.\n\n#${business.replace(/[^a-z0-9]/gi,"")} #SmallBusiness #ShopLocal`});
+$("copyDraft").addEventListener("click",async()=>{const v=$("draft").value;if(!v){alert("Create or enter a draft first.");return}try{await navigator.clipboard.writeText(v);alert("Draft copied.")}catch(e){$("draft").select();alert("Select the text and copy it from your device.")}});
+renderServices();renderOrders();
+</script>
+</body>
+</html>
